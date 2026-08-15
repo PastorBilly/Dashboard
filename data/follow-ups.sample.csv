@@ -1,0 +1,5 @@
+id,company,action,due_date,priority,status,created_date,completed_date
+F-1,Bright Path Realty,Send revised proposal with partner CC'd,2026-08-04,High,Pending,2026-07-28,
+F-2,Summit Financial Group,Call Elena for board decision update,2026-07-19,High,Pending,2026-07-05,
+F-3,Coral Ridge Dental,Resend contract addressing timeline concerns,2026-07-07,Medium,Pending,2026-06-30,
+F-4,Union Hardware Co,Send formal quote,2026-08-12,High,Pending,2026-08-10,

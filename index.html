@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline Risk Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>Pipeline Risk Dashboard</h1>
+      <p class="subtitle">Prospects, pipeline, meeting notes &amp; follow-ups — in one place</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="asof" id="asOf"></span>
+      <button class="btn btn-ghost" id="btnResetSample">Load sample data</button>
+      <button class="btn btn-ghost btn-danger" id="btnClearAll">Clear all data</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Pipeline summary">
+    <!-- stat tiles injected by JS -->
+  </section>
+
+  <section class="risk-distribution" aria-label="Risk distribution">
+    <div class="risk-bar" id="riskBar"></div>
+    <div class="risk-legend" id="riskLegend"></div>
+  </section>
+
+  <main class="main-grid">
+
+    <section class="panel panel-primary" aria-labelledby="riskHeading">
+      <div class="panel-head">
+        <h2 id="riskHeading">Deals at risk</h2>
+        <div class="panel-controls">
+          <label class="visually-hidden" for="filterRisk">Filter by risk level</label>
+          <select id="filterRisk">
+            <option value="all">All open deals</option>
+            <option value="critical">Critical only</option>
+            <option value="serious">Serious &amp; up</option>
+            <option value="warning">Warning &amp; up</option>
+          </select>
+          <label class="visually-hidden" for="sortBy">Sort by</label>
+          <select id="sortBy">
+            <option value="risk">Sort: Risk (highest first)</option>
+            <option value="value">Sort: Deal value (highest first)</option>
+            <option value="close">Sort: Close date (soonest first)</option>
+            <option value="contact">Sort: Days since contact</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="risk-table" id="riskTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Stage</th>
+              <th>Value</th>
+              <th>Last contact</th>
+              <th>Risk</th>
+              <th>Why it's at risk</th>
+              <th>Next move</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="riskTableBody"></tbody>
+        </table>
+        <p class="empty-state" id="riskEmpty" hidden>No open deals yet. Load your pipeline data below to get started.</p>
+      </div>
+    </section>
+
+    <section class="panel panel-secondary" aria-labelledby="followHeading">
+      <div class="panel-head">
+        <h2 id="followHeading">Follow-ups</h2>
+        <span class="hint">This is your follow-up file — logged actions and due dates</span>
+      </div>
+      <div class="table-wrap">
+        <table class="follow-table" id="followTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Action</th>
+              <th>Due</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="followTableBody"></tbody>
+        </table>
+        <p class="empty-state" id="followEmpty" hidden>No follow-ups logged yet.</p>
+      </div>
+      <form class="add-follow-form" id="addFollowForm">
+        <input type="text" id="fCompany" placeholder="Company" required list="companyList">
+        <input type="text" id="fAction" placeholder="Next action" required>
+        <input type="date" id="fDue" required>
+        <select id="fPriority">
+          <option value="High">High</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Add follow-up</button>
+      </form>
+      <datalist id="companyList"></datalist>
+    </section>
+
+  </main>
+
+  <section class="data-io" aria-label="Data management">
+    <h2>Your data</h2>
+    <p class="hint">Upload a CSV, paste one in, or edit rows directly. Everything is saved in this browser and can be exported back out as CSV at any time.</p>
+
+    <div class="io-tabs" id="ioTabs">
+      <button class="io-tab active" data-source="prospects">Prospects</button>
+      <button class="io-tab" data-source="pipeline">Pipeline</button>
+      <button class="io-tab" data-source="notes">Meeting Notes</button>
+      <button class="io-tab" data-source="followups">Follow-Ups</button>
+    </div>
+
+    <div class="io-panel" id="ioPanel">
+      <div class="io-controls">
+        <label class="file-btn btn btn-ghost">
+          Upload CSV
+          <input type="file" accept=".csv,text/csv" id="ioFileInput" hidden>
+        </label>
+        <button class="btn btn-ghost" id="ioPasteToggle">Paste CSV</button>
+        <button class="btn btn-ghost" id="ioDownload">Download CSV</button>
+        <button class="btn btn-ghost" id="ioAddRow">Add row</button>
+        <span class="io-schema-hint" id="ioSchemaHint"></span>
+      </div>
+      <textarea id="ioPasteArea" class="io-paste" placeholder="Paste CSV text here, then click Import" hidden></textarea>
+      <button class="btn btn-primary" id="ioImportPaste" hidden>Import pasted CSV</button>
+
+      <div class="table-wrap io-table-wrap">
+        <table class="io-table" id="ioTable">
+          <thead id="ioTableHead"></thead>
+          <tbody id="ioTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Data stays in your browser (localStorage) — nothing is sent anywhere. Use "Download CSV" on each tab to back up or hand off your data.</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

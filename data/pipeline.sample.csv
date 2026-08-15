@@ -1,0 +1,7 @@
+id,company,contact_name,stage,deal_value,probability,expected_close_date,last_activity_date,owner,created_date
+D-1001,Bright Path Realty,Dana Iyer,Proposal Sent,18000,60,2026-08-20,2026-07-28,Billy,2026-06-05
+D-1002,Northline Logistics,Marcus Webb,Contacted,9500,20,2026-09-10,2026-07-15,Billy,2026-07-20
+D-1003,Coral Ridge Dental,Priya Shah,Negotiation,32000,70,2026-08-05,2026-06-30,Billy,2026-06-10
+D-1004,Union Hardware Co,Tom Reyes,Qualified,14000,40,2026-08-25,2026-08-10,Billy,2026-06-16
+D-1005,Summit Financial Group,Elena Cruz,Proposal Sent,45000,55,2026-08-01,2026-07-05,Billy,2026-05-20
+D-1006,Harbor View Clinic,James Okafor,Closed Won,21000,100,2026-07-10,2026-07-10,Billy,2026-05-01
